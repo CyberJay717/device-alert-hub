@@ -10,3 +10,10 @@
 ## Phase 1.0.1 map polish
 
 Regression checks added for local detailed basemap, map labels, constant-width SVG association strokes, zoom, fit/world views and association visibility. New browser checks require execution in CI; do not treat the 1.0.0 results above as verification of the update.
+
+## Phase 1.0.1 acceptance — 2026-12-15
+
+- PASS: GitHub Actions run [49609130225](https://github.com/CyberJay717/device-alert-hub/actions/runs/49609130225), commit `67dfe7a1b2867338a4b2b19676cd017ce0ff41b4`, all steps successful, 8/8 engine tests and Chromium browser integration suite passed.
+- PASS: map detail asset, regional map labels, constant-width associations, fit/world and visibility controls.
+- PASS: HTTP-served test environment CSP, worker, storage preferences, reload clearing and network destinations with synthetic data, including 5,000 records. This supersedes earlier hosted-test blockers above; the test server was local to the CI runner, not the production Pages URL.
+- User accepted the map polish after testing the deployed app. Public Pages site not independently browser-tested by the assistant. Cross-browser, full accessibility and production organizational approval remain outside the verified scope. MIT license remains a template pending owner approval.
