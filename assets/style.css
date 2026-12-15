@@ -13,3 +13,21 @@
 .viz .markertext{fill:var(--bg);font-weight:700}.graphviz{max-height:72vh}.note{white-space:pre-line}
 
 .layout{margin-bottom:14px}.viz .edge.dim{opacity:.12}
+
+/* 1.0.1: screen-space map strokes, theme-neutral reference cartography. */
+.viz.mapviz{--map-water:#121d29;--map-land:#29352f;--map-boundary:#82918a;--map-region:#7d8d83;--map-label:#e4e9e3;--map-lake-label:#a5c9dd;background:var(--map-water)}
+[data-appearance=light] .viz.mapviz{--map-water:#d8eaf2;--map-land:#e4e9dc;--map-boundary:#829087;--map-region:#8c998e;--map-label:#303e36;--map-lake-label:#365c73}
+.viz.mapviz .country{fill:var(--map-land);stroke:var(--map-boundary);stroke-width:.65;stroke-opacity:.8;vector-effect:non-scaling-stroke}
+.viz.mapviz .map-region{fill:none;stroke:var(--map-region);stroke-width:.65;stroke-opacity:.78;stroke-dasharray:3 2;vector-effect:non-scaling-stroke}
+.viz.mapviz .map-lake{fill:var(--map-water);fill-rule:evenodd;stroke:var(--map-boundary);stroke-width:.55;stroke-opacity:.8;vector-effect:non-scaling-stroke}
+.viz.mapviz .gridline{stroke:var(--map-boundary);stroke-opacity:.17;stroke-width:.5;vector-effect:non-scaling-stroke}
+.viz.mapviz .map-link .edge{stroke-width:1.35;opacity:.55;vector-effect:non-scaling-stroke;pointer-events:none}
+.viz.mapviz .map-link .map-link-hit{stroke:transparent;stroke-width:10;fill:none;pointer-events:stroke;vector-effect:non-scaling-stroke;cursor:pointer}
+.viz.mapviz .map-link:hover .edge,.viz.mapviz .map-link:focus .edge{stroke-width:2.5;opacity:1}
+.viz.mapviz .map-label{font:10px system-ui,sans-serif;fill:var(--map-label);stroke:var(--map-water);stroke-width:2.5px;paint-order:stroke fill;stroke-linejoin:round;pointer-events:none}
+.viz.mapviz .map-label-country{font-size:12px;font-weight:650;letter-spacing:.45px}
+.viz.mapviz .map-label-region{font-size:11px;font-weight:650;letter-spacing:.3px}
+.viz.mapviz .map-label-lake{fill:var(--map-lake-label);font-style:italic}
+.viz.mapviz .map-city-dot{fill:var(--map-label);opacity:.7;pointer-events:none}
+.viz.mapviz .map-marker-dot{stroke:var(--bg);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.viz.mapviz .node:hover .map-marker-dot,.viz.mapviz .node:focus .map-marker-dot{stroke:var(--accent);stroke-width:2.5}

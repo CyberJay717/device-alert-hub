@@ -2,7 +2,7 @@
 Default: start a local HTTP server and run hosted tests in Chromium."""
 import argparse, functools, http.server, json, os, re, threading
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser();parser.add_argument('--in-memory',action='store_true');parser.add_argument('--screenshots',type=Path);args=parser.parse_args()
 if not args.in_memory:
@@ -13,7 +13,7 @@ with sync_playwright() as p:
     page=browser.new_page(viewport={'width':1440,'height':1000});page.set_default_timeout(4000);errors=[];requests=[];page.on('pageerror',lambda e:errors.append(str(e)));page.on('console',lambda m:errors.append(m.text) if m.type=='error' and not args.in_memory else None);page.on('request',lambda r:requests.append(r.url))
     if args.in_memory:
         h=(ROOT/'index.html').read_text();h=re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>','',h);h=re.sub(r'<script defer src="[^"]+"></script>','',h);h=re.sub(r'<link[^>]+>','',h);h=re.sub(r'<img src="assets/icon.svg"[^>]*>','',h);page.set_content(h);page.add_style_tag(content=(ROOT/'assets/style.css').read_text());
-        for f in ['world','engine','app']:page.add_script_tag(content=(ROOT/f'assets/{f}.js').read_text())
+        for f in ['world','map-detail','engine','app']:page.add_script_tag(content=(ROOT/f'assets/{f}.js').read_text())
     else:page.goto(url)
     def tab(t):page.get_by_role('button',name=t,exact=True).click()
     def metric(i):return page.locator('#metrics strong').nth(i).inner_text()
@@ -23,7 +23,13 @@ with sync_playwright() as p:
         if args.screenshots:args.screenshots.mkdir(parents=True,exist_ok=True);page.screenshot(path=str(args.screenshots/(name+'.png')),full_page=True)
     assert metric(0)=='0';tab('Demo');assert metric(0)=='30' and metric(2)=='5' and metric(3)=='10';screenshot('overview')
     tab('Correlations');assert page.locator('.viz .node').count()>10;screenshot('correlations');page.locator('.viz .node').first.click();assert page.locator('#inspector').is_visible();page.get_by_role('button',name='Focus on these alerts').click();assert int(metric(0))<30;assert page.locator('.viz .dim').count()>0;page.locator('#close-inspector').click();page.locator('#unfocus').click();assert metric(0)=='30'
-    tab('Geographic');assert page.locator('.country').count()>100;assert page.locator('.viz .node').count()>0;screenshot('geographic');tab('Site explorer');page.locator('#content details summary').first.click();page.locator('#content details details').first.wait_for(state='visible')
+    tab('Geographic');page.locator('.map-lake').first.wait_for(state='attached');assert page.locator('.country').count()>100;assert page.locator('.viz .node').count()>0;edge=page.locator('.map-link .edge').first;assert edge.get_attribute('vector-effect')=='non-scaling-stroke';page.mouse.move(0,0);width=edge.evaluate('(e)=>getComputedStyle(e).strokeWidth');page.get_by_role('button',name='＋ Zoom',exact=True).click();assert edge.evaluate('(e)=>getComputedStyle(e).strokeWidth')==width;page.get_by_role('button',name='World',exact=True).click();assert page.locator('.map-world').get_attribute('display')=='inline';page.get_by_role('button',name='Fit sites',exact=True).click();screenshot('geographic');tab('Site explorer');page.locator('#content details summary').first.click();page.locator('#content details details').first.wait_for(state='visible')
+    # Synthetic regional snapshot: public city coordinates, invented device/site/ticket identifiers.
+    regional=[{'id':'MAP-'+str(i),'site_name':'Fictional regional site '+str(i),'device_id':'MAP-D'+str(i),'lat':lat,'long':lon,'parent_ticket_ids':['MAP-DEMO-TICKET'],'pager_duty_alert_severity':'error'} for i,(lat,lon) in enumerate([(46.55,-87.41),(42.96,-85.67),(42.33,-83.05)])]
+    submit(json.dumps(regional));tab('Geographic');assert page.locator('.map-detail').get_attribute('display')=='inline';assert page.locator('.map-lake').count()>100;assert page.locator('.map-region').count()>100;assert page.locator('.map-label').count()>0
+    edge=page.locator('.map-link .edge').first;assert edge.get_attribute('vector-effect')=='non-scaling-stroke';page.mouse.move(0,0);assert edge.evaluate('(e)=>getComputedStyle(e).strokeWidth')=='1.35px'
+    page.get_by_label('Show associations').uncheck();assert page.locator('.map-links').get_attribute('display')=='none';page.get_by_label('Show associations').check();assert page.locator('.map-links').get_attribute('display')=='inline'
+    screenshot('regional-map');tab('Demo')
     tab('Timeline');page.get_by_role('button',name='Play replay').click();page.wait_for_timeout(700);assert int(metric(0))<30;page.get_by_role('button',name='Show full snapshot').click();assert metric(0)=='30';screenshot('timeline')
     tab('Alert explorer');page.locator('#search').fill('LAB-1');page.wait_for_timeout(150);assert metric(0)=='6';page.locator('#reset-filters').click();assert metric(0)=='30';page.locator('#content tbody button').first.click();assert page.locator('#inspector pre').is_visible();page.locator('#close-inspector').click()
     tab('Settings');for_theme=['obsidian','neon','orbital','ghost','synth']
@@ -39,7 +45,7 @@ with sync_playwright() as p:
     tab('Clear all');assert metric(0)=='0' and 'QA-XSS' not in page.locator('body').inner_text();assert page.locator('#raw').input_value()==''
     tab('Demo');page.set_viewport_size({'width':390,'height':844});tab('Overview');assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth+2');screenshot('mobile');page.set_viewport_size({'width':1440,'height':1000});tab('Clear all');
     if not args.in_memory:
-        large=[{**synthetic,'id':f'QA-{i}','subject':'Synthetic test '+str(i)} for i in range(5000)];submit(json.dumps(large));page.wait_for_function("document.querySelector('#metrics strong').textContent==='5,000'",timeout=30000);assert page.locator('html').get_attribute('data-effects')=='performance';assert 'QA-' not in page.evaluate('JSON.stringify(localStorage)');page.reload();assert metric(0)=='0';assert all(r.startswith(url) for r in requests),requests
+        large=[{**synthetic,'id':f'QA-{i}','subject':'Synthetic test '+str(i)} for i in range(5000)];submit(json.dumps(large));expect(page.locator('#metrics strong').first).to_have_text('5,000',timeout=30000);assert page.locator('html').get_attribute('data-effects')=='performance';assert 'QA-' not in page.evaluate('JSON.stringify(localStorage)');page.reload();assert metric(0)=='0';assert all(r.startswith(url) for r in requests),requests
     assert not errors,errors
     print('PASS: UI navigation, grouping, focus, geographic markers, replay, filtering, inspector, 10 themes, effects, malformed input, safe text, replacement, clear, mobile. '+('Hosted CSP, worker, persistence, reload and network checks passed.' if not args.in_memory else 'In-memory only: hosted CSP, storage and worker not tested.'))
     browser.close()

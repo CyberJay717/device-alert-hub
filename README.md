@@ -1,4 +1,4 @@
-# Device Alert Hub (DAH) — Phase 1.0.0
+# Device Alert Hub (DAH) — Phase 1.0.1
 
 A dependency-free, organization-neutral, single-page dashboard for network and device alert snapshots. Default: Obsidian Dark, Balanced effects. It is not a live monitor, an AI assistant, or a root-cause engine.
 
@@ -12,7 +12,7 @@ A dependency-free, organization-neutral, single-page dashboard for network and d
 
 - Overview: counts, site severity, alert frequency, radar, parent tickets, recent alerts.
 - Correlations: site-grouped device or component nodes, shared parent ticket, PagerDuty incident, optional IP and temporal relationships, explicit matching `link_id` or `circuit_id` fields if present. The graph uses shared-ID hubs rather than a full pairwise mesh. No physical topology is inferred. Focus Lens dims unrelated graph nodes and filters other views.
-- Geographic: locally bundled Natural Earth world boundaries; coordinates come exclusively from `lat` and `long`. Missing/conflicting coordinates are excluded and reported. Map marker clusters, zoom/pan, and shared-ticket/explicit-ID lines are not network routes.
+- Geographic: locally bundled Natural Earth world and regional boundaries, lakes and place labels; coordinates come exclusively from `lat` and `long`. Missing/conflicting coordinates are excluded and reported. Map marker clusters, zoom/pan, and shared-ticket/explicit-ID lines are not network routes.
 - Site explorer: expandable site → device → component → alert hierarchy, with inspector and focus.
 - Timeline: event frequency and replay of creation timestamps; replay affects other views too. Records with missing timestamps are excluded while replay is active. Replay is not a historical state reconstruction.
 - Alert explorer: global search and severity/state/site filters, chronological sorting, pagination, raw JSON inspector.
@@ -38,4 +38,4 @@ For a hosted browser test, install Python Playwright and its Chromium browser (`
 
 ## Map data and licensing
 
-World boundary paths derived from Natural Earth 1:110m admin country boundaries (public domain, https://www.naturalearthdata.com/about/terms-of-use/). Boundaries are low-resolution reference geography, not authoritative political claims. Application license is pending owner confirmation; an MIT license template is included for adoption before public release. No organizational identifiers or supplied operational examples are included.
+World overview paths derived from Natural Earth 1:110m admin country boundaries; the lazily loaded regional basemap uses Natural Earth 1:50m countries, administrative lines, lakes and region label points, and 1:10m populated places. The exact upstream source blob hashes are recorded in assets/map-detail.js. The map includes screen-space association strokes and label collision avoidance. It is not a street-level basemap. All public map assets are hosted with the application; the detailed asset is loaded only when opening Geographic view. Public domain: https://www.naturalearthdata.com/about/terms-of-use/. Boundaries are low-resolution reference geography, not authoritative political claims. Application license is pending owner confirmation; an MIT license template is included for adoption before public release. No organizational identifiers or supplied operational examples are included.
