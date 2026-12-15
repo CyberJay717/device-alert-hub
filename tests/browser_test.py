@@ -29,6 +29,23 @@ with sync_playwright() as p:
     submit(json.dumps(regional));tab('Geographic');assert page.locator('.map-detail').get_attribute('display')=='inline';assert page.locator('.map-lake').count()>100;assert page.locator('.map-region').count()>100;assert page.locator('.map-label').count()>0
     edge=page.locator('.map-link .edge').first;assert edge.get_attribute('vector-effect')=='non-scaling-stroke';page.mouse.move(0,0);assert edge.evaluate('(e)=>getComputedStyle(e).strokeWidth')=='1.35px'
     page.get_by_label('Show associations').uncheck();assert page.locator('.map-links').get_attribute('display')=='none';page.get_by_label('Show associations').check();assert page.locator('.map-links').get_attribute('display')=='inline'
+    # Regression: dragging a labeled map must pan without selecting text.
+    m=page.locator('.mapviz');m.scroll_into_view_if_needed()
+    assert m.evaluate('(e)=>getComputedStyle(e).userSelect')=='none'
+    assert page.locator('.map-label').first.evaluate('(e)=>getComputedStyle(e).userSelect')=='none'
+    before=m.get_attribute('viewBox');bounds=m.bounding_box()
+    x=bounds['x']+bounds['width']*.15;y=bounds['y']+bounds['height']*.25
+    page.evaluate('() => window.getSelection().removeAllRanges()')
+    page.mouse.move(x,y);page.mouse.down();page.mouse.move(x+bounds['width']*.35,y+bounds['height']*.25,steps=12)
+    assert 'is-panning' in m.get_attribute('class')
+    assert m.get_attribute('viewBox')!=before
+    assert page.evaluate('() => window.getSelection().toString()')==''
+    page.mouse.up();assert 'is-panning' not in m.get_attribute('class')
+    assert page.evaluate('() => window.getSelection().toString()')==''
+    page.get_by_role('button',name='Fit sites',exact=True).click()
+    page.locator('.map-markers .node').first.click();assert page.locator('#inspector').is_visible()
+    assert page.locator('#inspector').evaluate('(e)=>getComputedStyle(e).userSelect')!='none'
+    page.locator('#close-inspector').click()
     screenshot('regional-map');tab('Demo')
     tab('Timeline');page.get_by_role('button',name='Play replay').click();page.wait_for_timeout(700);assert int(metric(0))<30;page.get_by_role('button',name='Show full snapshot').click();assert metric(0)=='30';screenshot('timeline')
     tab('Alert explorer');page.locator('#search').fill('LAB-1');page.wait_for_timeout(150);assert metric(0)=='6';page.locator('#reset-filters').click();assert metric(0)=='30';page.locator('#content tbody button').first.click();assert page.locator('#inspector pre').is_visible();page.locator('#close-inspector').click()

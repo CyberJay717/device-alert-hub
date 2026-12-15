@@ -31,3 +31,8 @@
 .viz.mapviz .map-city-dot{fill:var(--map-label);opacity:.7;pointer-events:none}
 .viz.mapviz .map-marker-dot{stroke:var(--bg);stroke-width:1.5;vector-effect:non-scaling-stroke}
 .viz.mapviz .node:hover .map-marker-dot,.viz.mapviz .node:focus .map-marker-dot{stroke:var(--accent);stroke-width:2.5}
+
+/* 1.0.2: dragging the map must not select geographic SVG labels. */
+.viz.mapviz,.viz.mapviz *{-webkit-user-select:none;user-select:none}
+.viz.mapviz{cursor:grab}
+.viz.mapviz.is-panning,.viz.mapviz.is-panning *{cursor:grabbing}

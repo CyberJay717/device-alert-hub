@@ -17,3 +17,7 @@ Regression checks added for local detailed basemap, map labels, constant-width S
 - PASS: map detail asset, regional map labels, constant-width associations, fit/world and visibility controls.
 - PASS: HTTP-served test environment CSP, worker, storage preferences, reload clearing and network destinations with synthetic data, including 5,000 records. This supersedes earlier hosted-test blockers above; the test server was local to the CI runner, not the production Pages URL.
 - User accepted the map polish after testing the deployed app. Public Pages site not independently browser-tested by the assistant. Cross-browser, full accessibility and production organizational approval remain outside the verified scope. MIT license remains a template pending owner approval.
+
+## Phase 1.0.2 map pan hotfix
+
+Map label text selection is disabled only within the geographic SVG. Non-interactive map drag suppresses the native selection gesture, tracks the active pointer, and restores the cursor on release/cancel/lost capture. Regression test covers map panning without text selection, cursor cleanup, marker inspection and selectable inspector text. CI results pending at commit time.

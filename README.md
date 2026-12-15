@@ -1,4 +1,4 @@
-# Device Alert Hub (DAH) — Phase 1.0.1
+# Device Alert Hub (DAH) — Phase 1.0.2
 
 **[Launch Device Alert Hub — Live Dashboard](https://cyberjay717.github.io/device-alert-hub/)**
 
@@ -16,7 +16,7 @@ A dependency-free, organization-neutral, single-page dashboard for network and d
 
 - Overview: counts, site severity, alert frequency, radar, parent tickets, recent alerts.
 - Correlations: site-grouped device or component nodes, shared parent ticket, PagerDuty incident, optional IP and temporal relationships, explicit matching `link_id` or `circuit_id` fields if present. The graph uses shared-ID hubs rather than a full pairwise mesh. No physical topology is inferred. Focus Lens dims unrelated graph nodes and filters other views.
-- Geographic: locally bundled Natural Earth world and regional boundaries, lakes and place labels; coordinates come exclusively from `lat` and `long`. Missing/conflicting coordinates are excluded and reported. Map marker clusters, zoom/pan, and shared-ticket/explicit-ID lines are not network routes.
+- Geographic: locally bundled Natural Earth world and regional boundaries, lakes and place labels; coordinates come exclusively from `lat` and `long`. Missing/conflicting coordinates are excluded and reported. Map marker clusters, zoom/pan, and shared-ticket/explicit-ID lines are not network routes. Drag to pan without selecting map text; text outside the map remains selectable.
 - Site explorer: expandable site → device → component → alert hierarchy, with inspector and focus.
 - Timeline: event frequency and replay of creation timestamps; replay affects other views too. Records with missing timestamps are excluded while replay is active. Replay is not a historical state reconstruction.
 - Alert explorer: global search and severity/state/site filters, chronological sorting, pagination, raw JSON inspector.
