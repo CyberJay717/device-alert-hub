@@ -21,3 +21,8 @@ Regression checks added for local detailed basemap, map labels, constant-width S
 ## Phase 1.0.2 map pan hotfix
 
 Map label text selection is disabled only within the geographic SVG. Non-interactive map drag suppresses the native selection gesture, tracks the active pointer, and restores the cursor on release/cancel/lost capture. Regression test covers map panning without text selection, cursor cleanup, marker inspection and selectable inspector text. CI results pending at commit time.
+
+## Phase 1.0.3 alert table layout hotfix
+
+- Previous v1.0.2 GitHub Actions run [49630326247](https://github.com/CyberJay717/device-alert-hub/actions/runs/49630326247) completed successfully.
+- Fixed alert-table column sizing and pinned Status at the right of its scroll container. Added synthetic long-subject regression checks at 1440, 1024, 768 and 390 CSS-pixel viewport widths, including horizontal scrolling. CI results pending at commit time.

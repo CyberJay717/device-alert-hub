@@ -1,4 +1,4 @@
-# Device Alert Hub (DAH) — Phase 1.0.2
+# Device Alert Hub (DAH) — Phase 1.0.3
 
 **[Launch Device Alert Hub — Live Dashboard](https://cyberjay717.github.io/device-alert-hub/)**
 
@@ -19,7 +19,7 @@ A dependency-free, organization-neutral, single-page dashboard for network and d
 - Geographic: locally bundled Natural Earth world and regional boundaries, lakes and place labels; coordinates come exclusively from `lat` and `long`. Missing/conflicting coordinates are excluded and reported. Map marker clusters, zoom/pan, and shared-ticket/explicit-ID lines are not network routes. Drag to pan without selecting map text; text outside the map remains selectable.
 - Site explorer: expandable site → device → component → alert hierarchy, with inspector and focus.
 - Timeline: event frequency and replay of creation timestamps; replay affects other views too. Records with missing timestamps are excluded while replay is active. Replay is not a historical state reconstruction.
-- Alert explorer: global search and severity/state/site filters, chronological sorting, pagination, raw JSON inspector.
+- Alert explorer: global search and severity/state/site filters, chronological sorting, pagination, raw JSON inspector. Alert tables use predictable column widths and a pinned Status column during horizontal scrolling.
 - Settings: five themes × light/dark, system mode, three effects presets, UTC/local time. All preferences are non-sensitive; wallboard and fullscreen controls are available.
 
 ## Input contract

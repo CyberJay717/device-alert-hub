@@ -49,6 +49,21 @@ with sync_playwright() as p:
     screenshot('regional-map');tab('Demo')
     tab('Timeline');page.get_by_role('button',name='Play replay').click();page.wait_for_timeout(700);assert int(metric(0))<30;page.get_by_role('button',name='Show full snapshot').click();assert metric(0)=='30';screenshot('timeline')
     tab('Alert explorer');page.locator('#search').fill('LAB-1');page.wait_for_timeout(150);assert metric(0)=='6';page.locator('#reset-filters').click();assert metric(0)=='30';page.locator('#content tbody button').first.click();assert page.locator('#inspector pre').is_visible();page.locator('#close-inspector').click()
+    # Regression: long subjects must not squeeze Status, including on window resize.
+    from playwright.sync_api import expect
+    wide_alerts=[{'id':'TABLE-QA-'+str(i),'site_name':'Fictional table test site','device_id':'TABLE-D','component_name':'example-port','subject':('Synthetic long subject '+('X'*220)) if i==0 else 'Another synthetic alert','created':'2025-01-01T00:00:00Z','pager_duty_alert_severity':'error','status':'new','is_active':i==0} for i in range(2)]
+    submit(json.dumps(wide_alerts));tab('Alert explorer')
+    table=page.locator('.alert-table');wrap=page.locator('.alert-tablewrap')
+    assert table.evaluate('(e)=>getComputedStyle(e).tableLayout')=='fixed'
+    for w in [1440,1024,768,390]:
+        page.set_viewport_size({'width':w,'height':1000})
+        for scroll in [0,10000]:
+            wrap.evaluate('(e,x)=>{e.scrollLeft=x}',scroll)
+            sizing=wrap.evaluate("""e=>{const r=e.getBoundingClientRect(),h=e.querySelector('th:last-child').getBoundingClientRect(),cells=[...e.querySelectorAll('td:last-child')];return {width:h.width,visible:h.left>=r.left-2&&h.right<=r.left+e.clientWidth+2,readable:cells.every(c=>{const t=c.lastElementChild;return getComputedStyle(t).whiteSpace==='nowrap'&&t.scrollWidth<=t.clientWidth+1}),contained:document.documentElement.scrollWidth<=window.innerWidth+2}}""")
+            assert sizing['width']>=100 and sizing['visible'] and sizing['readable'] and sizing['contained'],(w,scroll,sizing)
+    screenshot('alert-table-mobile')
+    page.set_viewport_size({'width':1440,'height':1000});wrap.evaluate('(e)=>{e.scrollLeft=0}');screenshot('alert-table-desktop')
+    tab('Demo')
     tab('Settings');for_theme=['obsidian','neon','orbital','ghost','synth']
     for theme in for_theme:
         page.get_by_label('Theme',exact=True).select_option(theme)

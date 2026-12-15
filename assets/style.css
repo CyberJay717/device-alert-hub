@@ -36,3 +36,14 @@
 .viz.mapviz,.viz.mapviz *{-webkit-user-select:none;user-select:none}
 .viz.mapviz{cursor:grab}
 .viz.mapviz.is-panning,.viz.mapviz.is-panning *{cursor:grabbing}
+
+/* 1.0.3: predictable alert-table columns; keep status visible on narrow screens. */
+.alert-tablewrap{min-width:0;max-width:100%;scrollbar-gutter:stable}
+.alert-table{table-layout:fixed;min-width:900px;width:100%;border-collapse:separate;border-spacing:0}
+.alert-col-created{width:13%}.alert-col-severity{width:9%}.alert-col-site{width:24%}.alert-col-component{width:15%}.alert-col-subject{width:27%}.alert-col-status{width:12%}
+.alert-table th:last-child,.alert-table td:last-child{position:sticky;right:0;box-shadow:-1px 0 0 var(--border);overflow-wrap:anywhere}
+.alert-table th:last-child{z-index:3;background:var(--panel2);white-space:nowrap}
+.alert-table td:last-child{z-index:2;background:var(--panel)}
+.alert-table tr:hover td:last-child{background:var(--panel2)}
+.alert-table td:last-child>div:last-child{white-space:nowrap}
+.alert-table td button{max-width:100%;overflow-wrap:anywhere;white-space:normal}
