@@ -1,5 +1,9 @@
 # Device Alert Hub (DAH) — Phase 1.0.1
 
+**[Launch Device Alert Hub — Live Dashboard](https://cyberjay717.github.io/device-alert-hub/)**
+
+No installation or account required. Open the live dashboard and select **Demo** to explore it with fictional alerts.
+
 A dependency-free, organization-neutral, single-page dashboard for network and device alert snapshots. Default: Obsidian Dark, Balanced effects. It is not a live monitor, an AI assistant, or a root-cause engine.
 
 ## Run and publish
